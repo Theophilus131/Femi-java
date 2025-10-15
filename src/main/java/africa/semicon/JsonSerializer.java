@@ -3,11 +3,13 @@ package africa.semicon;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import java.io.IOException;
+
 public class JsonSerializer {
 
-    public static String serialize(Person person) {
+    private static ObjectMapper mapper = new ObjectMapper();
 
-        ObjectMapper mapper = new ObjectMapper();
+    public static String serialize(Person person) {
 
         try {
             return mapper.writeValueAsString(person);
@@ -16,6 +18,17 @@ public class JsonSerializer {
             throw new RuntimeException(e);
         }
 
+    }
+
+    public static Person deserialize(String json){
+
+       try {
+           Person person = mapper.readValue(json, Person.class);
+           return person;
+       }catch (IOException exception){
+           System.out.println(exception.getMessage());
+           throw new RuntimeException(exception);
+       }
     }
 
 }
